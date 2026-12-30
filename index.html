@@ -83,9 +83,11 @@ h1{font-size:78px;white-space:nowrap;color:var(--moon);text-shadow:6px 6px 0 #0a
 #free #tracks .opts>*{width:100%;min-height:54px;padding:6px 8px;text-align:center;line-height:1.3}
 #free #tracks .opts span{display:inline}
 #free #tracks .opts .ready{background:var(--lake)}
+#tracks .opts>:only-child{grid-column:1/-1}
 #inapp{margin:12px 0 0;padding:10px 12px;background:var(--moon);color:var(--ink);font-size:15px;font-weight:bold}
 @media(max-width:350px){#tracks .opts{grid-template-columns:1fr}}
 #free #all{width:100%;min-height:56px;font-size:16px;background:var(--lake)}#free #all:hover{background:#c94327}
+#free #all.go{background:var(--moon);color:var(--ink)}#free #all.go svg{fill:var(--lake)}
 #free #all[aria-disabled=true]{background:var(--grey);cursor:default}
 @media(max-width:560px){#tracks .long{display:none}#tracks li{gap:10px;padding:8px}#tracks strong{font-size:19.5px}#free #tracks a{padding:6px 10px}}
 @media(max-width:350px){#tracks li>a span{display:none}#free #tracks li>a{width:48px;padding:0}#free .hear{width:46px}#tracks strong{font-size:19.5px}}
@@ -681,15 +683,27 @@ song.addEventListener('ended',()=>{song.currentTime=0;time();show()});
 new MutationObserver(()=>{if(loopBtn.getAttribute('aria-pressed')==='true')song.pause()}).observe(loopBtn,{attributes:true,attributeFilter:['aria-pressed']});
 
 // ---- Phones: tapping MP3 offers two ways to save. The second opens the phone's own menu, which lists Files, Google Drive, Dropbox and whatever else is installed ----
+// The browsers built into apps like TikTok and Instagram play a song instead of saving it, so there the button opens the phone's real browser
+const UA=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(UA),known=[[/Instagram/i,'Instagram'],[/TikTok|musical_ly|Bytedance/i,'TikTok'],[/Barcelona/i,'Threads'],[/FBAN|FBAV|FB_IAB/i,'Facebook']].find(([re])=>re.test(UA));
+const app=known?known[1]:(ios&&!/Safari\//.test(UA))||/; wv\)/.test(UA)?'this app':'';
+const real=ios?'Safari':'my browser',HOW=`Tap the ••• menu in the corner, then "Open in external browser".`,note=document.getElementById('inapp');
+const leave=()=>{
+  const there=location.href.split('#')[0]+'#free';
+  location.href=ios?'x-safari-'+there:`intent://${there.replace(/^https?:\/\//,'').replace('#free','')}#Intent;scheme=https;action=android.intent.action.VIEW;end`;
+  setTimeout(()=>{if(!document.hidden){note.textContent=`${app==='this app'?'This app':app} did not let me open it. ${HOW}`;note.scrollIntoView({block:'center'})}},1800); // some apps refuse, so say how to do it by hand
+};
+if(app){note.hidden=false;note.textContent=`You are inside ${app}, which can play songs but not save them. To download, open this page in ${ios?'Safari':'your browser'}: ${HOW}`}
 const phone=matchMedia('(pointer:coarse)').matches,canSend=(()=>{try{return !!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.mp3',{type:'audio/mpeg'})]})}catch(e){return false}})();
-if(phone&&canSend)rows.forEach((li,i)=>{
+if(app||(phone&&canSend))rows.forEach((li,i)=>{
   const [t,f,,mb]=SONGS[i],link=li.querySelector('a'),o=document.createElement('div');
   o.className='opts';o.hidden=true;o.id='opts-'+i;
-  o.innerHTML=`<a href="${url(f)}" download="${nice(t)}">Save to this phone</a><button type="button">Files, Drive, Dropbox...</button>`;
+  o.innerHTML=(app?`<button type="button" class="ready leave">Open in ${real} to save</button>`:`<a href="${url(f)}" download="${nice(t)}">Save to this phone</a>`)+(canSend?'<button type="button" class="send">Files, Drive, Dropbox...</button>':'');
+  if(app)o.querySelector('.leave').addEventListener('click',leave);
   li.append(o);
   link.setAttribute('role','button');link.setAttribute('aria-expanded','false');link.setAttribute('aria-controls',o.id);
   link.addEventListener('click',e=>{e.preventDefault();o.hidden=!o.hidden;link.setAttribute('aria-expanded',!o.hidden)});
-  const b=o.querySelector('button'),START=b.textContent;
+  const b=o.querySelector('.send');if(!b)return;
+  const START=b.textContent;
   let file=null,busy=false;
   const reset=()=>{b.textContent=START;b.classList.remove('ready')};
   const send=async()=>{
@@ -713,10 +727,6 @@ if(phone&&canSend)rows.forEach((li,i)=>{
     await send();busy=false;
   });
 });
-// The browsers built into TikTok, Instagram and Facebook often block downloads, so point people to their real browser
-const app=[[/Instagram/i,'Instagram'],[/TikTok|musical_ly|Bytedance/i,'TikTok'],[/Barcelona/i,'Threads'],[/FBAN|FBAV|FB_IAB/i,'Facebook']].find(([re])=>re.test(navigator.userAgent));
-if(app){const n=document.getElementById('inapp');n.hidden=false;n.textContent=`Downloads may not work inside ${app[1]}. Tap the menu in the corner (•••), then "Open in browser".`}
-
 // ---- Download all: packs the songs into one zip right in the browser, so there is no zip to upload or keep up to date ----
 const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
 const crc=d=>{let c=~0;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);return ~c>>>0};
@@ -730,23 +740,44 @@ const zip=files=>{ // MP3s are already compressed, so they are stored as they ar
   }
   return new Blob([...parts,...index,head(0x06054b50,[[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,at],[2,0]])],{type:'application/zip'});
 };
-let working=false;
+let working=false,got=null; // got: the songs, once they are loaded
+const rest=()=>{label(ALL);all.classList.remove('go')};
+const saveZip=()=>{
+  const a=document.createElement('a'),link=URL.createObjectURL(zip(got.map(f=>({name:`${BY}/${f.name}`,data:f.data}))));
+  a.href=link;a.download=BY+'.zip';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(link),60000);
+};
+const sendAll=async()=>{ // phones: all the songs go to the phone's own menu, so there is no zip to unpack
+  const files=got.map(f=>new File([f.data],f.name,{type:'audio/mpeg'}));
+  if(!canSend||!navigator.canShare({files})){saveZip();return 'If nothing was saved, try the songs one by one'}
+  try{await navigator.share({files});return ''}
+  catch(e){
+    if(e.name==='AbortError')return ''; // they closed the menu
+    saveZip();return 'If nothing was saved, try the songs one by one';
+  }
+};
 all.addEventListener('click',async()=>{
+  if(app){leave();return}
   if(working)return;
-  working=true;all.setAttribute('aria-disabled','true');
+  working=true;
+  if(got&&phone){ // second tap: phones only let a page save something right after a tap
+    const t=await sendAll();working=false;
+    if(t){label(t);setTimeout(()=>label('Tap to save all '+SONGS.length+' songs'),6000)}
+    return;
+  }
+  all.setAttribute('aria-disabled','true');
   try{
-    const files=[];
+    const list=[];
     for(const [i,[t,f]] of SONGS.entries()){
       label(`Getting song ${i+1} of ${SONGS.length}...`);
       const r=await fetch(url(f));if(!r.ok)throw r.status;
-      files.push({name:`${BY}/${nice(t)}`,data:new Uint8Array(await r.arrayBuffer())});
+      list.push({name:nice(t),data:new Uint8Array(await r.arrayBuffer())});
     }
-    const a=document.createElement('a'),link=URL.createObjectURL(zip(files));
-    a.href=link;a.download=BY+'.zip';document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(link),60000);
-    label('Done! Check your downloads');
+    got=list;
+    if(phone){label(`Ready! Tap to save all ${SONGS.length} songs`);all.classList.add('go');working=false;all.removeAttribute('aria-disabled');return}
+    saveZip();got=null;label('The zip should be in your downloads now');
   }catch(e){label('That did not work. Try the songs one by one')}
-  setTimeout(()=>{working=false;all.removeAttribute('aria-disabled');label(ALL)},5000);
+  setTimeout(()=>{working=false;all.removeAttribute('aria-disabled');rest()},5000);
 });
 }
 </script>
