@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Lost in Embers</title>
-<meta name="claude:search" content="Retro late-1990s style homepage for the music project Lost in Embers, used as a link in bio. Visitors see a looping pixel-art campfire with a faceless wooden head on a log, a featured song with a looping music video clip, and chunky buttons to streaming and social profiles, plus a playable guitar of real recorded notes with every key and mode that loops up to four chords. Charred wood panels, pixel lettering. Similar to an old web homepage or a Linktree page.">
+<meta name="claude:search" content="Retro late-1990s style homepage for the music project Lost in Embers, used as a link in bio. Visitors see a looping pixel-art campfire with a faceless wooden head on a log, a featured song with a looping music video clip, and chunky buttons to streaming and social profiles, plus free MP3 downloads of the songs, and a playable guitar of real recorded notes with every key and mode that loops up to four chords. Charred wood panels, pixel lettering. Similar to an old web homepage or a Linktree page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -61,8 +61,52 @@ h1{max-width:5em}@media(max-width:760px){header{height:540px}header .wrap{paddin
 <section class="win"><h2>Featured song</h2><div class="song">
 <a class="prev" href="https://youtu.be/Jbnstl7sydk" aria-label="Watch the music video on YouTube"><img id="prev" width="560" height="315" alt="Opening scene of the music video: two yellow rafts on a misty lake with rainbow-colored hills"><svg viewBox="-4 -2 16 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff1da" d="M1 0h2v1h2v1h2v1h1v2H7v1H5v1H3v1H1z"/></svg></a>
 <div><strong>I Just Wanna Be Your Friend (Music Video)</strong><p id="song"></p></div></div></section>
+<style>
+#tracks{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+#tracks li{display:flex;align-items:center;gap:12px;padding:10px;background:var(--ink);border:3px solid;border-color:#160b06 #ad7b5c #ad7b5c #160b06}
+#tracks .info{flex:1}
+#tracks strong{display:block;font:700 22px/1.15 "Pixelify Sans",Verdana,sans-serif;color:var(--moon);overflow-wrap:anywhere}
+#tracks small{display:block;font-size:13px;margin-top:3px}
+#free button,#free a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 14px;background:#5c3b27;color:#fff1da;font:bold 14px Verdana,Tahoma,Geneva,sans-serif;text-decoration:none;border:3px solid;border-color:#c08c66 #21130a #21130a #c08c66;cursor:pointer;touch-action:manipulation}
+#free button:hover,#free a:hover{background:#7d4a2b}
+#free button:active,#free a:active,#free button[aria-pressed=true]{border-color:#21130a #c08c66 #c08c66 #21130a}
+#free button[aria-pressed=true]{background:var(--lake)}
+#free button:focus-visible,#free input:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+#free svg{width:20px;height:20px;flex:none;fill:var(--pink)}
+#free .hear{flex:none;width:52px;padding:0}#free .hear svg{width:24px;height:24px;fill:#fff1da}
+#tracks a{flex:none}
+#tracks input{display:none;width:100%;height:24px;margin:4px 0 -4px;accent-color:var(--pink);cursor:pointer}
+#tracks li.open input{display:block}
+#free #all{width:100%;min-height:56px;font-size:16px;background:var(--lake)}#free #all:hover{background:#c94327}
+#free #all[aria-disabled=true]{background:var(--grey);cursor:default}
+@media(max-width:560px){#tracks .long{display:none}#tracks li{gap:10px;padding:8px}#tracks strong{font-size:20px}#free #tracks a{padding:6px 10px}}
+@media(max-width:350px){#tracks a span{display:none}#free #tracks a{width:48px;padding:0}#free .hear{width:46px}#tracks strong{font-size:18px}}
+</style>
+<section class="win" id="free"><h2>Free downloads</h2><div>
+<p style="margin:0">Take the songs with you. They are free to download and keep.</p>
+<ul id="tracks"></ul>
+<button type="button" id="all"></button>
+</div></section>
 <section class="win"><h2>Listen and follow</h2><div><ul id="links"></ul></div></section>
-<section class="win about"><h2>About me</h2><div><p>Lost in Embers is a collection of music written and recorded by Austin Lipinski. Thanks for stopping by and listening.</p><p>Email: <a href="mailto:lostinembersmusic@gmail.com">lostinembersmusic@gmail.com</a></p></div></section>
+<section class="win about"><h2>About me</h2><div><p>Lost in Embers is a collection of music written and recorded by me, Austin Lipinski. After years of trying to find my confidence playing music in many different bands, learning and growing along the way, this project is the one that feels the most vulnerable. As an artist, I believe that's a good thing. Thanks for stopping by and listening.</p><p>Email: <a href="mailto:lostinembersmusic@gmail.com">lostinembersmusic@gmail.com</a></p></div></section>
+<style>
+#join form{display:flex;gap:10px;margin:12px 0 0}
+#join label{display:block;margin-top:14px;font-weight:bold;font-size:14px}
+#join input{flex:1;min-height:52px;padding:6px 12px;background:var(--ink);color:#fff1da;font:16px Verdana,Tahoma,Geneva,sans-serif;border:3px solid;border-color:#160b06 #ad7b5c #ad7b5c #160b06;border-radius:0}
+#join input::placeholder{color:#b89a80;opacity:1}
+#join button{flex:none;min-height:52px;padding:6px 22px;background:var(--lake);color:#fff1da;font:bold 16px Verdana,Tahoma,Geneva,sans-serif;border:3px solid;border-color:#c08c66 #21130a #21130a #c08c66;cursor:pointer;touch-action:manipulation}
+#join button:hover{background:#c94327}
+#join button:active{border-color:#21130a #c08c66 #c08c66 #21130a}
+#join button:disabled{background:var(--grey);cursor:default}
+#join input:focus-visible,#join button:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+#join p{margin:0}#join #join-msg{margin-top:10px;font-size:14px}#join-msg.big{color:var(--moon);font-weight:bold}
+@media(max-width:420px){#join form{flex-direction:column}#join input{flex:none;width:100%}}
+</style>
+<section class="win" id="join"><h2>Join the mailing list</h2><div>
+<p>Be the first to hear about new music, merch, shows and more.</p>
+<form method="post" novalidate><input type="email" name="email_address" id="join-email" aria-label="Your email address" placeholder="Your email address" autocomplete="email" maxlength="254" required><button type="submit">Join</button></form>
+<p id="join-msg" role="status">No spam. Leave any time.</p>
+</div></section>
 <style>
 #riff>div{padding:12px}
 #riff-top{display:flex;gap:6px;align-items:center;min-height:44px;margin-bottom:8px}
@@ -535,30 +579,159 @@ const btn=document.getElementById('crackle'),loopBtn=document.getElementById('lo
 let ctx,gain,src,buf,loading,playing=false;
 const show=()=>{btn.setAttribute('aria-pressed',playing);btn.querySelector('i').textContent=playing?'On':'Off'};
 const fadeTo=(v,secs)=>{if(gain)gain.gain.setTargetAtTime(v,ctx.currentTime,secs)};
-const level=()=>loopBtn.getAttribute('aria-pressed')==='true'?SOFT:VOL;
+const level=()=>document.body.dataset.song?0:loopBtn.getAttribute('aria-pressed')==='true'?SOFT:VOL; // silent while a song plays
+const wakeUp=()=>{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
+  if(ctx.state!=='running')ctx.resume();
+};
 const start=async()=>{
   playing=true;show();
   try{
-    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
-    ctx.resume();
+    wakeUp();
     if(!buf){
       loading=loading||fetch('data:audio/mpeg;base64,'+document.getElementById('fire-sound').textContent.trim()).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=ctx.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(no)}));
       buf=await loading;
     }
     if(!playing)return;
     if(!src){src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.25;src.loopEnd=60.25;src.connect(gain);src.start(0,.25)}
-    fadeTo(level(),.7);
+    fadeTo(level(),.25);
   }catch(e){loading=null;playing=false;show()}
 };
 const quiet=()=>{playing=false;show();fadeTo(0,.12);setTimeout(()=>{if(!playing&&ctx)ctx.suspend()},900)};
-btn.addEventListener('click',()=>{if(playing)quiet();else start()});
+// If the button says On but the browser is still holding the sound back, the first press lets it play instead of switching it off
+let asleep=false,early=true; // early: the very first press, which may come before the sound has loaded
+const check=()=>{asleep=playing&&(!ctx||ctx.state!=='running')};
+for(const n of ['pointerdown','keydown'])btn.addEventListener(n,check,true);
+btn.addEventListener('click',()=>{
+  const waiting=asleep||(early&&playing&&!src);asleep=early=false;
+  if(waiting)wakeUp();else if(playing)quiet();else start();
+});
 // Every visit starts with the fire on. Most browsers stay silent until the visitor's first tap or key press, so it is made ready and fades in right then
-const nudge=()=>{if(playing&&ctx&&ctx.state!=='running')ctx.resume()};
-for(const n of ['pointerup','touchend','click','keydown'])window.addEventListener(n,nudge);
+const nudge=()=>{if(playing)try{wakeUp()}catch(e){}};
+for(const n of ['pointerdown','pointerup','touchend','click','keydown'])window.addEventListener(n,nudge);
 playing=true;show();
 if(document.readyState==='complete')start();else window.addEventListener('load',()=>{if(playing)start()});
 new MutationObserver(()=>{if(playing)fadeTo(level(),.5)}).observe(loopBtn,{attributes:true,attributeFilter:['aria-pressed']});
+new MutationObserver(()=>{if(playing)fadeTo(level(),.3)}).observe(document.body,{attributes:true,attributeFilter:['data-song']});
 document.addEventListener('visibilitychange',()=>{if(ctx&&playing)document.hidden?ctx.suspend():ctx.resume()});
+}
+</script>
+
+<script>
+{
+// EDIT HERE: the free songs. To add one, put its MP3 in the music folder and copy a line: ["Title", "file name", "length", size in MB]
+const SONGS=[
+  ["I Just Wanna Be Your Friend","i-just-wanna-be-your-friend.mp3","3:14",7.8],
+  ["Stepping on Stones","stepping-on-stones.mp3","4:04",9.8],
+  ["Just a Feeling","just-a-feeling.mp3","3:51",9.3],
+  ["Behind The Sun","behind-the-sun.mp3","5:00",12.0],
+  ["Water in the Moonlight","water-in-the-moonlight.mp3","2:13",5.4]
+];
+const BY='Lost in Embers',list=document.getElementById('tracks'),all=document.getElementById('all'),loopBtn=document.getElementById('loop');
+const svg=d=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
+const PLAY=svg('M2 0h1v1h1v1h1v1h1v2H5v1H4v1H3v1H2z'),PAUSE=svg('M1 1h2v6H1zM5 1h2v6H5z'),DOWN=svg('M3 0h2v3h2v1H6v1H5v1H3V5H2V4H1V3h2zM0 7h8v1H0z');
+const url=f=>'music/'+f,nice=t=>`${BY} - ${t}.mp3`,clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+list.innerHTML=SONGS.map(([t,f,len,mb])=>`<li><button type="button" class="hear" aria-pressed="false" aria-label="Play ${t}">${PLAY}</button><div class="info"><strong>${t}</strong><small>${len} · ${mb.toFixed(1)} MB</small><input type="range" min="0" max="1000" value="0" aria-label="Position in ${t}"></div><a href="${url(f)}" download="${nice(t)}" aria-label="Download ${t} as an MP3">${DOWN}<span><span class="long">Download </span>MP3</span></a></li>`).join('');
+const label=t=>{all.innerHTML=DOWN+`<span role="status">${t}</span>`};
+const total=Math.round(SONGS.reduce((a,s)=>a+s[3],0)),ALL=`Download all ${SONGS.length} songs (${total} MB)`;
+label(ALL);
+
+// ---- Listen first. One song at a time; the campfire and the chord loop step aside ----
+const song=new Audio(),rows=[...list.children];song.preload='none';
+let now=-1,seeking=false;
+const show=()=>{
+  const on=now>=0&&!song.paused;
+  if(on)document.body.dataset.song='1';else delete document.body.dataset.song;
+  rows.forEach((li,i)=>{const b=li.querySelector('.hear'),me=on&&i===now;
+    b.innerHTML=me?PAUSE:PLAY;b.setAttribute('aria-pressed',me);b.setAttribute('aria-label',(me?'Pause ':'Play ')+SONGS[i][0]);li.classList.toggle('open',i===now)});
+};
+const time=()=>{
+  if(now<0)return;const [,,len,mb]=SONGS[now],li=rows[now],s=song.currentTime;
+  li.querySelector('small').textContent=s?`${clock(s)} / ${len}`:`${len} · ${mb.toFixed(1)} MB`;
+  if(!seeking&&song.duration)li.querySelector('input').value=s/song.duration*1000;
+};
+const failed=()=>{if(now<0)return;rows[now].querySelector('small').textContent='This song could not play.';show()};
+rows.forEach((li,i)=>{
+  li.querySelector('.hear').addEventListener('click',()=>{
+    if(now===i&&!song.paused){song.pause();return}
+    if(now!==i){
+      if(now>=0){song.pause();song.currentTime=0;time()}
+      now=i;song.src=url(SONGS[i][1]);
+    }
+    if(loopBtn.getAttribute('aria-pressed')==='true')loopBtn.click();
+    const p=song.play();if(p)p.catch(e=>{if(e.name!=='AbortError')failed()});
+  });
+  const bar=li.querySelector('input');
+  bar.addEventListener('input',()=>{seeking=true});
+  bar.addEventListener('change',()=>{if(song.duration)song.currentTime=bar.value/1000*song.duration;seeking=false});
+  bar.addEventListener('keydown',e=>e.stopPropagation()); // so the arrow keys move the song, not the guitar
+});
+for(const n of ['play','pause'])song.addEventListener(n,show);
+song.addEventListener('timeupdate',time);
+song.addEventListener('ended',()=>{song.currentTime=0;time();show()});
+new MutationObserver(()=>{if(loopBtn.getAttribute('aria-pressed')==='true')song.pause()}).observe(loopBtn,{attributes:true,attributeFilter:['aria-pressed']});
+
+// ---- Download all: packs the songs into one zip right in the browser, so there is no zip to upload or keep up to date ----
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=d=>{let c=~0;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);return ~c>>>0};
+const zip=files=>{ // MP3s are already compressed, so they are stored as they are
+  const parts=[],index=[],d=new Date(),day=(d.getFullYear()-1980<<9)|(d.getMonth()+1<<5)|d.getDate(),hour=(d.getHours()<<11)|(d.getMinutes()<<5);let at=0,size=0;
+  const head=(sig,nums)=>{const b=new DataView(new ArrayBuffer(nums.reduce((a,x)=>a+x[0],4)));b.setUint32(0,sig,true);let o=4;for(const [n,v] of nums){n===2?b.setUint16(o,v,true):b.setUint32(o,v,true);o+=n}return new Uint8Array(b.buffer)};
+  for(const {name,data} of files){
+    const n=new TextEncoder().encode(name),c=crc(data),common=[[2,20],[2,2048],[2,0],[2,hour],[2,day],[4,c],[4,data.length],[4,data.length],[2,n.length],[2,0]];
+    const a=head(0x04034b50,common),z=head(0x02014b50,[[2,20],...common,[2,0],[2,0],[2,0],[4,0],[4,at]]);
+    parts.push(a,n,data);index.push(z,n);at+=a.length+n.length+data.length;size+=z.length+n.length;
+  }
+  return new Blob([...parts,...index,head(0x06054b50,[[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,at],[2,0]])],{type:'application/zip'});
+};
+let working=false;
+all.addEventListener('click',async()=>{
+  if(working)return;
+  working=true;all.setAttribute('aria-disabled','true');
+  try{
+    const files=[];
+    for(const [i,[t,f]] of SONGS.entries()){
+      label(`Getting song ${i+1} of ${SONGS.length}...`);
+      const r=await fetch(url(f));if(!r.ok)throw r.status;
+      files.push({name:`${BY}/${nice(t)}`,data:new Uint8Array(await r.arrayBuffer())});
+    }
+    const a=document.createElement('a'),link=URL.createObjectURL(zip(files));
+    a.href=link;a.download=BY+'.zip';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(link),60000);
+    label('Done! Check your downloads');
+  }catch(e){label('That did not work. Try the songs one by one')}
+  setTimeout(()=>{working=false;all.removeAttribute('aria-disabled');label(ALL)},5000);
+});
+}
+</script>
+
+<script>
+{
+// EDIT HERE: the mailing list. Paste your Kit form number between the quotes, like "1234567".
+// While it is empty, Join opens the visitor's email app with a message to you instead.
+const KIT_FORM = "";
+const MAIL_TO = "lostinembersmusic@gmail.com";
+const form=document.querySelector('#join form'),box=form.querySelector('input'),go=form.querySelector('button'),msg=document.getElementById('join-msg');
+const say=(t,big)=>{msg.textContent=t;msg.classList.toggle('big',!!big)};
+for(const n of ['keydown','keyup'])form.addEventListener(n,e=>e.stopPropagation()); // so typing never plays the guitar
+if(KIT_FORM)form.action=`https://app.kit.com/forms/${KIT_FORM}/subscriptions`;
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  box.value=box.value.trim();
+  if(!box.checkValidity()){say('Please type your whole email address, like name@example.com.',true);box.focus();return}
+  if(!KIT_FORM){
+    location.href=`mailto:${MAIL_TO}?subject=${encodeURIComponent('Join the mailing list')}&body=${encodeURIComponent(`Please add me to the Lost in Embers mailing list: ${box.value}`)}`;
+    say(`Your email app should open now. Press send there to join. If it does not open, write to ${MAIL_TO}.`,true);return;
+  }
+  go.disabled=true;say('Signing you up...');
+  try{
+    const r=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)}),j=await r.json();
+    if(j.status==='success'){form.reset();say('You are on the list! If you get an email asking you to confirm, click the button in it.',true)}
+    else if(j.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(j.url||''))location.href=j.url; // Kit wants a quick "are you human" check
+    else say('That did not work. Please check your email address and try again.',true);
+  }catch(x){form.submit()} // finish on Kit's own page instead
+  go.disabled=false;
+});
 }
 </script>
 
@@ -569,13 +742,16 @@ const SONG_URL = "https://youtu.be/Jbnstl7sydk";
 const LINKS = [
   ["Spotify",       "note",  "https://open.spotify.com/artist/3f4BfCIrE7yoiTyUmdRyA4"],
   ["Apple Music",   "phones","https://music.apple.com/us/artist/lost-in-embers/1841161090"],
+  ["YouTube Music", "disc",  "https://music.youtube.com/channel/UCOFa7T6YrUi5q8p8XpDvmyQ"],
   ["YouTube",       "play",  "https://www.youtube.com/@liesoundsgood"],
   ["TikTok",            "video", "https://www.tiktok.com/@liesoundsgood"],
   ["Instagram",     "camera","https://www.instagram.com/liesoundsgood/"],
+  ["Threads",       "at",    "https://www.threads.com/@liesoundsgood"],
+  ["X",             "x",     "https://x.com/liesoundsgood"],
   ["Facebook",      "person","https://www.facebook.com/lostinembers"]
 ];
 
-const ICON={note:'1f11111111777766',phones:'3c428181e7e7e700',play:'60787e7f7e786000',video:'7e42525a5a52427e',camera:'3cffc39999c3ff00',person:'3c3c187effff3c66'};
+const ICON={disc:'3c7eefe7e7ef7e3c',at:'3c429da5a59e403c',x:'c3663c18183c66c3',note:'1f11111111777766',phones:'3c428181e7e7e700',play:'60787e7f7e786000',video:'7e42525a5a52427e',camera:'3cffc39999c3ff00',person:'3c3c187effff3c66'};
 const icon=n=>{let r='';for(let y=0;y<8;y++){const b=parseInt(ICON[n].substr(y*2,2),16);for(let x=0;x<8;x++)if(b>>(7-x)&1)r+=`M${x} ${y}h1v1h-1z`}return `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${r}"/></svg>`};
 document.getElementById('links').innerHTML=LINKS.map(([n,i,u])=>`<li>${u?`<a href="${u}">`:'<span class="off">'}${icon(i)}<div>${n}${u?'':'<small>Link coming soon</small>'}</div>${u?'</a>':'</span>'}</li>`).join('');
 document.getElementById('song').innerHTML=SONG_URL?`<a href="${SONG_URL}">Watch now</a>`:'Link coming soon';
