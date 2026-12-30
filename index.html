@@ -708,29 +708,23 @@ all.addEventListener('click',async()=>{
 
 <script>
 {
-// EDIT HERE: the mailing list. Paste your Kit form number between the quotes, like "1234567".
-// While it is empty, Join opens the visitor's email app with a message to you instead.
-const KIT_FORM = "";
+// The mailing list: each email goes into the "Mailing List" Google Form. See them under Responses at forms.google.com
+const LIST_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdD4318Op44TNkZzp7a0OrX9y3NiXJNjyXnyFoUPaFOyV503g/formResponse";
+const EMAIL_BOX = "entry.2122140546"; // which question the email goes in. Deleting that question in the form breaks this
 const MAIL_TO = "lostinembersmusic@gmail.com";
 const form=document.querySelector('#join form'),box=form.querySelector('input'),go=form.querySelector('button'),msg=document.getElementById('join-msg');
 const say=(t,big)=>{msg.textContent=t;msg.classList.toggle('big',!!big)};
 for(const n of ['keydown','keyup'])form.addEventListener(n,e=>e.stopPropagation()); // so typing never plays the guitar
-if(KIT_FORM)form.action=`https://app.kit.com/forms/${KIT_FORM}/subscriptions`;
 form.addEventListener('submit',async e=>{
   e.preventDefault();
+  if(go.disabled)return;
   box.value=box.value.trim();
-  if(!box.checkValidity()){say('Please type your whole email address, like name@example.com.',true);box.focus();return}
-  if(!KIT_FORM){
-    location.href=`mailto:${MAIL_TO}?subject=${encodeURIComponent('Join the mailing list')}&body=${encodeURIComponent(`Please add me to the Lost in Embers mailing list: ${box.value}`)}`;
-    say(`Your email app should open now. Press send there to join. If it does not open, write to ${MAIL_TO}.`,true);return;
-  }
+  if(!box.checkValidity()||!/\.[^.@\s]{2,}$/.test(box.value)){say('Please type your whole email address, like name@example.com.',true);box.focus();return}
   go.disabled=true;say('Signing you up...');
   try{
-    const r=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)}),j=await r.json();
-    if(j.status==='success'){form.reset();say('You are on the list! If you get an email asking you to confirm, click the button in it.',true)}
-    else if(j.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(j.url||''))location.href=j.url; // Kit wants a quick "are you human" check
-    else say('That did not work. Please check your email address and try again.',true);
-  }catch(x){form.submit()} // finish on Kit's own page instead
+    await fetch(LIST_FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[EMAIL_BOX]:box.value})});
+    form.reset();say('You are on the list! Thank you.',true);
+  }catch(x){say(`That did not go through. Please try again, or write to ${MAIL_TO}.`,true)}
   go.disabled=false;
 });
 }
